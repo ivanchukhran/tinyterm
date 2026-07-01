@@ -1,0 +1,27 @@
+[package]
+name = "tinyterm-macos"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+anyhow.workspace = true
+tinyterm-protocol = { path = "../tinyterm-protocol" }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2.workspace = true
+objc2-foundation = { workspace = true, features = ["NSString"] }
+objc2-app-kit = { workspace = true, features = [
+    "NSAlert",
+    "NSApplication",
+    "NSButton",
+    "NSControl",
+    "NSOpenPanel",
+    "NSPanel",
+    "NSPopUpButton",
+    "NSResponder",
+    "NSRunningApplication",
+    "NSSavePanel",
+    "NSTextField",
+    "NSView",
+    "NSWindow",
+] }

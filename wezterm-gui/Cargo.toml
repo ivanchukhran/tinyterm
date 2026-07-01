@@ -34,6 +34,8 @@ cc.workspace = true
 embed-resource.workspace = true
 
 [dependencies]
+# TINYTERM: agent layer
+tinyterm-agent = { path = "../tinyterm-agent" }
 anyhow.workspace = true
 bitflags.workspace = true
 bytemuck.workspace = true
@@ -126,3 +128,7 @@ windows = { workspace=true, features = [
 benchmarking.workspace = true
 env_logger.workspace = true
 k9.workspace = true
+
+# TINYTERM: Tier-2 native dialogs (also proves objc/objc2-app-kit coexist in this binary)
+[target.'cfg(target_os = "macos")'.dependencies]
+tinyterm-macos = { path = "../tinyterm-macos" }

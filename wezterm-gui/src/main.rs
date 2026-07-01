@@ -53,6 +53,7 @@ mod spawn;
 mod stats;
 mod tabbar;
 mod termwindow;
+mod tinyterm_bridge; // TINYTERM: agent-layer GUI bridge
 mod unicode_names;
 mod uniforms;
 mod update;
@@ -776,6 +777,7 @@ fn run_terminal_gui(opts: StartCommand, default_domain_name: Option<String>) -> 
     }
 
     let gui = crate::frontend::try_new()?;
+    crate::tinyterm_bridge::start(); // TINYTERM: agent control-socket server
     let activity = Activity::new();
 
     promise::spawn::spawn(async move {
